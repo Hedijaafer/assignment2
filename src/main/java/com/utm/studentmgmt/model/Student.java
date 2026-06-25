@@ -28,6 +28,7 @@ public class Student {
     @NotBlank(message = "Program is required")
     private String program;
 
+    @Column(name = "study_year")
     private Integer year;
 
     public Student() {}
