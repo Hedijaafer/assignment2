@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: #f4f6f8; color: #1f2937;
+}
+.container { max-width: 960px; margin: 30px auto; padding: 0 20px; }
+header {
+    background: #1e3a8a; color: #fff; padding: 18px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+header h1 { margin: 0; font-size: 20px; }
+header nav a { color: #cbd5e1; margin-left: 16px; text-decoration: none; }
+header nav a:hover { color: #fff; }
+.card {
+    background: #fff; border-radius: 8px; padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { background: #f9fafb; font-size: 13px; text-transform: uppercase; color: #6b7280; }
+.btn {
+    display: inline-block; padding: 8px 14px; border-radius: 6px;
+    text-decoration: none; font-size: 14px; cursor: pointer; border: none;
+}
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-warn { background: #f59e0b; color: #fff; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn-secondary { background: #e5e7eb; color: #111827; }
+.form-group { margin-bottom: 14px; }
+label { display: block; margin-bottom: 4px; font-weight: 500; }
+input, select {
+    width: 100%; padding: 8px 10px; border: 1px solid #d1d5db;
+    border-radius: 6px; font-size: 14px;
+}
+.error { color: #dc2626; font-size: 13px; margin-top: 4px; }
+.alert {
+    padding: 10px 14px; border-radius: 6px; margin-bottom: 16px;
+    background: #d1fae5; color: #065f46;
+}
+.search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+.search-bar input { flex: 1; }
+.actions a { margin-right: 6px; }

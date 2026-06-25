@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Student Management System</h1>
+    <nav>
+        <a th:href="@{/students}">All Students</a>
+        <a th:href="@{/students/new}">Add Student</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div th:if="${message}" class="alert" th:text="${message}"></div>
+
+    <div class="card">
+        <form th:action="@{/students/search}" method="get" class="search-bar">
+            <input type="text" name="keyword" th:value="${keyword}"
+                   placeholder="Search by name or matric number..." />
+            <button class="btn btn-primary" type="submit">Search</button>
+            <a class="btn btn-secondary" th:href="@{/students}">Reset</a>
+        </form>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Matric No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Program</th>
+                <th>Year</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="6" style="text-align:center;color:#6b7280;">No students found.</td>
+            </tr>
+            <tr th:each="s : ${students}">
+                <td th:text="${s.matricNo}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.email}"></td>
+                <td th:text="${s.program}"></td>
+                <td th:text="${s.year}"></td>
+                <td class="actions">
+                    <a class="btn btn-warn" th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a>
+                    <a class="btn btn-danger" th:href="@{/students/delete/{id}(id=${s.id})}"
+                       onclick="return confirm('Delete this student?')">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a class="btn btn-primary" th:href="@{/students/new}">+ Add New Student</a>
+</div>
+</body>
+</html>
